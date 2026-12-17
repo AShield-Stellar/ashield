@@ -1,0 +1,179 @@
+<?xml version="1.0" standalone="yes"?>
+<sdnList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/XML">
+  <publshInformation>
+    <Publish_Date>12/02/2026</Publish_Date>
+    <Record_Count>3</Record_Count>
+  </publshInformation>
+    <sdnEntry>
+    <uid>36</uid>
+    <lastName>AEROCARIBBEAN AIRLINES</lastName>
+    <sdnType>Entity</sdnType>
+    <programList>
+      <program>CUBA</program>
+    </programList>
+    <akaList>
+      <aka>
+        <uid>12</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>AERO-CARIBBEAN</lastName>
+      </aka>
+    </akaList>
+    <addressList>
+      <address>
+        <uid>25</uid>
+        <city>Havana</city>
+        <country>Cuba</country>
+      </address>
+    </addressList>
+  </sdnEntry>
+  <sdnEntry>
+    <uid>2674</uid>
+    <firstName>Abu</firstName>
+    <lastName>ABBAS</lastName>
+    <title>Director of PALESTINE LIBERATION FRONT - ABU ABBAS FACTION</title>
+    <sdnType>Individual</sdnType>
+    <programList>
+      <program>SDGT</program>
+    </programList>
+    <idList>
+      <id>
+        <uid>185810</uid>
+        <idType>Secondary sanctions risk:</idType>
+        <idNumber>section 1(b) of Executive Order 13224, as amended by Executive Order 13886</idNumber>
+      </id>
+    </idList>
+    <akaList>
+      <aka>
+        <uid>1795</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>ZAYDAN</lastName>
+        <firstName>Muhammad</firstName>
+      </aka>
+    </akaList>
+    <dateOfBirthList>
+      <dateOfBirthItem>
+        <uid>1000</uid>
+        <dateOfBirth>10 Dec 1948</dateOfBirth>
+        <mainEntry>true</mainEntry>
+      </dateOfBirthItem>
+    </dateOfBirthList>
+  </sdnEntry>
+  <sdnEntry>
+    <uid>43377</uid>
+    <firstName>Sang Man</firstName>
+    <lastName>KIM</lastName>
+    <sdnType>Individual</sdnType>
+    <programList>
+      <program>DPRK4</program>
+    </programList>
+    <idList>
+      <id>
+        <uid>32976</uid>
+        <idType>Passport</idType>
+        <idNumber>109420132</idNumber>
+        <idCountry>Korea, North</idCountry>
+        <issueDate>16 Oct 2019</issueDate>
+        <expirationDate>16 Oct 2024</expirationDate>
+      </id>
+      <id>
+        <uid>32996</uid>
+        <idType>Passport</idType>
+        <idNumber>827220538</idNumber>
+        <idCountry>Korea, North</idCountry>
+      </id>
+      <id>
+        <uid>32997</uid>
+        <idType>Passport</idType>
+        <idNumber>563220082</idNumber>
+        <idCountry>Korea, North</idCountry>
+      </id>
+      <id>
+        <uid>162742</uid>
+        <idType>Transactions Prohibited For Persons Owned or Controlled By U.S. Financial Institutions:</idType>
+        <idNumber>North Korea Sanctions Regulations section 510.214</idNumber>
+      </id>
+      <id>
+        <uid>162812</uid>
+        <idType>Digital Currency Address - USDT</idType>
+        <idNumber>0xb6f5ec1a0a9cd1526536d3f0426c429529471f40</idNumber>
+      </id>
+      <id>
+        <uid>162813</uid>
+        <idType>Digital Currency Address - USDC</idType>
+        <idNumber>0xb6f5ec1a0a9cd1526536d3f0426c429529471f40</idNumber>
+      </id>
+      <id>
+        <uid>162740</uid>
+        <idType>Gender</idType>
+        <idNumber>Male</idNumber>
+      </id>
+      <id>
+        <uid>162809</uid>
+        <idType>Digital Currency Address - XBT</idType>
+        <idNumber>1D6gG9iKEhPitTcWRJiniuj1jYM2hNeAfJ</idNumber>
+      </id>
+      <id>
+        <uid>162814</uid>
+        <idType>Digital Currency Address - XBT</idType>
+        <idNumber>1FCNgfZWpYMeYhy9t18AAkTBu8AsdoAc1Z</idNumber>
+      </id>
+      <id>
+        <uid>162810</uid>
+        <idType>Digital Currency Address - ETH</idType>
+        <idNumber>0x97b1043abd9e6fc31681635166d430a458d14f9c</idNumber>
+      </id>
+      <id>
+        <uid>162811</uid>
+        <idType>Digital Currency Address - ETH</idType>
+        <idNumber>0xb6f5ec1a0a9cd1526536d3f0426c429529471f40</idNumber>
+      </id>
+      <id>
+        <uid>162743</uid>
+        <idType>Secondary sanctions risk:</idType>
+        <idNumber>North Korea Sanctions Regulations, sections 510.201 and 510.210</idNumber>
+      </id>
+    </idList>
+    <akaList>
+      <aka>
+        <uid>67286</uid>
+        <type>a.k.a.</type>
+        <category>strong</category>
+        <lastName>KIM</lastName>
+        <firstName>Sangman</firstName>
+      </aka>
+    </akaList>
+    <addressList>
+      <address>
+        <uid>64806</uid>
+        <country>Russia</country>
+      </address>
+      <address>
+        <uid>64807</uid>
+        <country>Korea, North</country>
+      </address>
+    </addressList>
+    <nationalityList>
+      <nationality>
+        <uid>62741</uid>
+        <country>Korea, North</country>
+        <mainEntry>true</mainEntry>
+      </nationality>
+    </nationalityList>
+    <dateOfBirthList>
+      <dateOfBirthItem>
+        <uid>62739</uid>
+        <dateOfBirth>25 Apr 1965</dateOfBirth>
+        <mainEntry>true</mainEntry>
+      </dateOfBirthItem>
+    </dateOfBirthList>
+    <placeOfBirthList>
+      <placeOfBirthItem>
+        <uid>62879</uid>
+        <placeOfBirth>North Pyongan Province, North Korea</placeOfBirth>
+        <mainEntry>true</mainEntry>
+      </placeOfBirthItem>
+    </placeOfBirthList>
+  </sdnEntry>
+</sdnList>
