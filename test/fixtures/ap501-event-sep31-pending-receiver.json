@@ -1,0 +1,46 @@
+{
+  "id": "4d6a0e9e-7a5f-4d6b-9c3f-2b1d0c9e8f7a",
+  "timestamp": "2026-12-14T10:00:05.123Z",
+  "type": "transaction_status_changed",
+  "payload": {
+    "transaction": {
+      "id": "a3c5e7f9-1b2d-4f6a-8c0e-2d4f6a8c0e1b",
+      "sep": "31",
+      "kind": "receive",
+      "status": "pending_receiver",
+      "amount_expected": { "amount": "100", "asset": "stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5" },
+      "amount_in": { "amount": "100", "asset": "stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5" },
+      "amount_out": { "amount": "98", "asset": "iso4217:EUR" },
+      "fee_details": { "total": "2", "asset": "stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5" },
+      "started_at": "2026-12-14T09:58:00Z",
+      "updated_at": "2026-12-14T10:00:04Z",
+      "transfer_received_at": "2026-12-14T10:00:03Z",
+      "message": "Funds received",
+      "stellar_transactions": [
+        {
+          "id": "7f3e1c0a9b8d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f",
+          "memo": "YTNjNWU3ZjktMWIyZC00ZjZhLThjMGUtMmQ0ZjZhOGM=",
+          "memo_type": "hash",
+          "created_at": "2026-12-14T10:00:02Z",
+          "envelope": "AAAAAgAAAAA=",
+          "payments": [
+            {
+              "id": "4398046515201",
+              "amount": { "amount": "100", "asset": "stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5" },
+              "payment_type": "payment",
+              "source_account": "GCSENDERANCHORAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "destination_account": "GDRECEIVINGANCHORAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+            }
+          ]
+        }
+      ],
+      "source_account": "GCSENDERANCHORAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "destination_account": "GDRECEIVINGANCHORAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "memo": "YTNjNWU3ZjktMWIyZC00ZjZhLThjMGUtMmQ0ZjZhOGM=",
+      "memo_type": "hash",
+      "client_domain": "sending-anchor.example",
+      "customers": { "sender": { "id": "SENDER_ID" }, "receiver": { "id": "RECEIVER_ID" } },
+      "creator": { "account": "GCSENDERANCHORAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" }
+    }
+  }
+}
