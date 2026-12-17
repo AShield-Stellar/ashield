@@ -1,0 +1,451 @@
+{
+  "feature_name": "AShield SOW 1 weeks 2-4: SEP-12 KYB callbacks, SEP-31 payout gate, ledger check, dashboard",
+  "feature_type": "payment",
+  "supported_locales": [
+    "en"
+  ],
+  "supports_collaboration": false,
+  "scenarios": [
+    {
+      "id": "WH1",
+      "category": "happy_path",
+      "priority": "P0",
+      "automated": true,
+      "name": "Business onboarding via PUT /customer decided ACCEPTED under 60 s with audit snapshot"
+    },
+    {
+      "id": "WH2",
+      "category": "happy_path",
+      "priority": "P0",
+      "automated": true,
+      "name": "Approved business, clear screening, confirmed ledger transfer -> RELEASE -> notify_offchain_funds_sent once"
+    },
+    {
+      "id": "WH3",
+      "category": "happy_path",
+      "priority": "P0",
+      "automated": true,
+      "name": "Dashboard lists KYB and gate decisions with reason codes and per-decision audit snapshot"
+    },
+    {
+      "id": "WH4",
+      "category": "happy_path",
+      "priority": "P0",
+      "automated": true,
+      "name": "Transfer ingested by the evidence core (its real tables) to destination_account for amount_expected -> CONFIRMED -> RELEASE"
+    },
+    {
+      "id": "WE1",
+      "category": "edge",
+      "priority": "P0",
+      "automated": true,
+      "name": "PUT without organization name/country -> NEEDS_INFO with missing fields, no case"
+    },
+    {
+      "id": "WE2",
+      "category": "edge",
+      "priority": "P1",
+      "automated": true,
+      "name": "GET by account+memo for unknown customer -> NEEDS_INFO with fields, no id"
+    },
+    {
+      "id": "WE3",
+      "category": "edge",
+      "priority": "P0",
+      "automated": true,
+      "name": "GET by unknown id -> 404"
+    },
+    {
+      "id": "WE4",
+      "category": "edge",
+      "priority": "P1",
+      "automated": true,
+      "name": "PUT by id merges fields and re-runs KYB"
+    },
+    {
+      "id": "WE5",
+      "category": "edge",
+      "priority": "P0",
+      "automated": true,
+      "name": "Receiver NEEDS_INFO while pending_receiver -> HOLD + notify_customer_info_updated"
+    },
+    {
+      "id": "WE6",
+      "category": "edge",
+      "priority": "P0",
+      "automated": true,
+      "name": "Receiver KYB REVIEW -> gate REVIEW, no RPC; reviewer approves case -> re-gate RELEASE"
+    },
+    {
+      "id": "WE7",
+      "category": "edge",
+      "priority": "P0",
+      "automated": true,
+      "name": "Sender name possible SDN match -> REVIEW + explanation; reviewer releases"
+    },
+    {
+      "id": "WE8",
+      "category": "edge",
+      "priority": "P1",
+      "automated": true,
+      "name": "Sender address on SDN digital-currency list -> REVIEW"
+    },
+    {
+      "id": "WE9",
+      "category": "edge",
+      "priority": "P1",
+      "automated": true,
+      "name": "Receiver KYB REJECTED -> REJECT + notify_transaction_error"
+    },
+    {
+      "id": "WE10",
+      "category": "edge",
+      "priority": "P1",
+      "automated": true,
+      "name": "Non-SEP-31 or non-gateable status events acknowledged without a gate decision"
+    },
+    {
+      "id": "WE11",
+      "category": "edge",
+      "priority": "P0",
+      "automated": true,
+      "name": "Transfer short of amount_expected -> HOLD LEDGER_UNCONFIRMED; snapshot shows expected and received"
+    },
+    {
+      "id": "WE12",
+      "category": "edge",
+      "priority": "P1",
+      "automated": true,
+      "name": "Amount boundary: exactly amount_expected confirms, one stroop less holds, decimal amounts compared exactly, two transfers add up"
+    },
+    {
+      "id": "WE13",
+      "category": "edge",
+      "priority": "P1",
+      "automated": true,
+      "name": "Transfer in another asset, or a transaction with no usable amount_expected / destination_account -> HOLD"
+    },
+    {
+      "id": "WR1",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "GLEIF down at onboarding -> UNAVAILABLE, PROCESSING; gate HOLD; sweep decides after recovery"
+    },
+    {
+      "id": "WR2",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "KYB provider down -> never ACCEPTED; gate HOLD"
+    },
+    {
+      "id": "WR3",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "Sanctions list stale at gate time -> HOLD PROVIDER_UNAVAILABLE"
+    },
+    {
+      "id": "WR4",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "No sanctions list loaded -> HOLD"
+    },
+    {
+      "id": "WR5",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "Evidence core unavailable or not configured -> HOLD LEDGER_UNCONFIRMED"
+    },
+    {
+      "id": "WR6",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "No closed-ledger transfer for the Stellar hash -> HOLD LEDGER_UNCONFIRMED"
+    },
+    {
+      "id": "WR7",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "Pluggable analytics provider throws -> HOLD PROVIDER_UNAVAILABLE"
+    },
+    {
+      "id": "WR8",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "Platform RPC 5xx/network on RELEASE -> decision recorded with action error; retried on re-gate"
+    },
+    {
+      "id": "WR9",
+      "category": "error",
+      "priority": "P1",
+      "automated": true,
+      "name": "Platform JSON-RPC error result recorded, no crash"
+    },
+    {
+      "id": "WR10",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "Event processing error -> 500, event not marked seen, redelivery processed"
+    },
+    {
+      "id": "WR11",
+      "category": "error",
+      "priority": "P1",
+      "automated": true,
+      "name": "Malformed JSON body -> 400"
+    },
+    {
+      "id": "WR12",
+      "category": "error",
+      "priority": "P1",
+      "automated": true,
+      "name": "KYB run interrupted -> sweep re-runs stuck customer"
+    },
+    {
+      "id": "WR13",
+      "category": "error",
+      "priority": "P0",
+      "automated": true,
+      "name": "Evidence core lagging (checkpoint missing or older than the allowed lag) -> HOLD LEDGER_UNCONFIRMED even when the transfer row exists"
+    },
+    {
+      "id": "WR14",
+      "category": "error",
+      "priority": "P1",
+      "automated": true,
+      "name": "Stellar RPC unreachable during ingestion -> ingestion fails, nothing is confirmed, payout holds"
+    },
+    {
+      "id": "WM1",
+      "category": "empty",
+      "priority": "P1",
+      "automated": true,
+      "name": "Fresh DB dashboard renders empty states"
+    },
+    {
+      "id": "WM2",
+      "category": "empty",
+      "priority": "P1",
+      "automated": true,
+      "name": "Empty review queue shows no-exceptions state"
+    },
+    {
+      "id": "WM3",
+      "category": "empty",
+      "priority": "P1",
+      "automated": true,
+      "name": "Payout with no Stellar transaction attached, or an evidence core that has ingested nothing -> HOLD LEDGER_UNCONFIRMED"
+    },
+    {
+      "id": "WC1",
+      "category": "concurrent",
+      "priority": "P0",
+      "automated": true,
+      "name": "Same event delivered twice -> processed once, one RPC"
+    },
+    {
+      "id": "WC2",
+      "category": "concurrent",
+      "priority": "P0",
+      "automated": true,
+      "name": "Two events for one tx concurrently -> one RELEASE RPC"
+    },
+    {
+      "id": "WC3",
+      "category": "concurrent",
+      "priority": "P0",
+      "automated": true,
+      "name": "Older status event after newer -> payout state not regressed"
+    },
+    {
+      "id": "WC4",
+      "category": "concurrent",
+      "priority": "P0",
+      "automated": true,
+      "name": "Racing PUT /customer for one customer -> one row; newest run start wins"
+    },
+    {
+      "id": "WC5",
+      "category": "concurrent",
+      "priority": "P1",
+      "automated": true,
+      "name": "KYB flips to REVIEW after a failed RELEASE -> re-gate uses current state"
+    },
+    {
+      "id": "WC6",
+      "category": "concurrent",
+      "priority": "P1",
+      "automated": true,
+      "name": "Two reviewers resolve the same REVIEW payout -> one applied, second 409"
+    },
+    {
+      "id": "WC7",
+      "category": "concurrent",
+      "priority": "P1",
+      "automated": true,
+      "name": "Re-gate job does not re-send an applied REJECT or an unchanged info request (found by the demo)"
+    },
+    {
+      "id": "WC8",
+      "category": "concurrent",
+      "priority": "P1",
+      "automated": true,
+      "name": "Payout gated before its ledger is ingested holds; the re-gate job releases it once after ingestion"
+    },
+    {
+      "id": "WA1",
+      "category": "a11y",
+      "priority": "P1",
+      "automated": true,
+      "name": "Dashboard tables have caption and th scope; lang and per-view title"
+    },
+    {
+      "id": "WA2",
+      "category": "a11y",
+      "priority": "P1",
+      "automated": true,
+      "name": "States and gate outcomes conveyed in text, not color only"
+    },
+    {
+      "id": "WA3",
+      "category": "a11y",
+      "priority": "P2",
+      "automated": true,
+      "name": "Skip link to main; links reachable by keyboard in DOM order"
+    },
+    {
+      "id": "WA4",
+      "category": "a11y",
+      "priority": "P2",
+      "automated": false,
+      "name": "No motion, no script; readable at 200% zoom"
+    },
+    {
+      "id": "WX1",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Missing/wrong X-Api-Key -> 401 (timing-safe compare)"
+    },
+    {
+      "id": "WX2",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Tenant B cannot read/update/delete tenant A customers or see A on the dashboard"
+    },
+    {
+      "id": "WX3",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Event sent with tenant B key never touches tenant A payout or platform"
+    },
+    {
+      "id": "WX4",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Payout completed without RELEASE -> bypass flagged on dashboard"
+    },
+    {
+      "id": "WX5",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Reviewer cannot release a HOLD; resolutions record reviewer"
+    },
+    {
+      "id": "WX6",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Dashboard escapes HTML; CSP, frame-ancestors none, no-store"
+    },
+    {
+      "id": "WX7",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Dashboard requires Basic auth; 401 with WWW-Authenticate"
+    },
+    {
+      "id": "WX8",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Body over 1 MB -> 413; non-JSON -> 415"
+    },
+    {
+      "id": "WX9",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Only KYB-relevant SEP-9 fields stored (bank and ID numbers dropped)"
+    },
+    {
+      "id": "WX10",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Secrets never in DB, logs, responses or evidence; evidence pack redacted"
+    },
+    {
+      "id": "WX11",
+      "category": "security",
+      "priority": "P1",
+      "automated": true,
+      "name": "Field validation at trust boundary: non-string, >512 chars, bad country -> 400"
+    },
+    {
+      "id": "WX12",
+      "category": "security",
+      "priority": "P1",
+      "automated": true,
+      "name": "RPC goes only to the tenant's platform URL with the tenant's platform key"
+    },
+    {
+      "id": "WX13",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "Payout reviewer cannot release past an open KYB review"
+    },
+    {
+      "id": "WX14",
+      "category": "security",
+      "priority": "P0",
+      "automated": true,
+      "name": "A real transfer that pays another account cannot release a payout"
+    },
+    {
+      "id": "WP1",
+      "category": "performance",
+      "priority": "P0",
+      "automated": true,
+      "name": "KYB decision latency measured and under 60 s on supported cases"
+    },
+    {
+      "id": "WP2",
+      "category": "performance",
+      "priority": "P1",
+      "automated": true,
+      "name": "Gate decision latency measured against the full SDN list"
+    },
+    {
+      "id": "WP3",
+      "category": "performance",
+      "priority": "P1",
+      "automated": true,
+      "name": "Gate latency with the real evidence-core lookup measured on testnet and under 2 s"
+    }
+  ]
+}
