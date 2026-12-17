@@ -1,0 +1,386 @@
+{
+  "generatedAt": "2026-12-14T11:01:44.655Z",
+  "network": {
+    "passphrase": "Test SDF Network ; September 2015",
+    "rpc": "https://soroban-testnet.stellar.org",
+    "horizon": "https://horizon-testnet.stellar.org"
+  },
+  "setup": {
+    "ledger": "@revrecon/evidence-core 0.1.0 (vendored tarball), stream \"ledger-check\", watching the USDC contract and two accounts",
+    "anchorPlatform": "call recorder: payout events are built by this script from real transaction hashes; the reference platform run is sep31-testnet-run.json",
+    "kybProvider": "recorded provider double, not a live provider: no Sumsub sandbox account exists, so every review answers GREEN with one resolved owner",
+    "registry": "GLEIF API, live",
+    "sanctions": {
+      "source": "OFAC SDN",
+      "version": "2026-12-10:741826d2ddc3ec60",
+      "checkedAt": "2026-12-14T10:59:49.485Z"
+    }
+  },
+  "asset": {
+    "id": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "contractId": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+  },
+  "accounts": {
+    "sender": "GB2BH5TNW3DYHOL6ZDSCWBU7ZGDPVNFBPHXDI6BRTAYCDPSYS7WYJFG5",
+    "anchor": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+    "other": "GDFKPWF2OZYE6RNQO36CRMPW7HIAX6PHBQNDPNNZY2JRNIRRY7RN5N5K"
+  },
+  "watched": {
+    "contractIds": [
+      "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+    ],
+    "addresses": [
+      "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+      "GDFKPWF2OZYE6RNQO36CRMPW7HIAX6PHBQNDPNNZY2JRNIRRY7RN5N5K"
+    ]
+  },
+  "receiver": {
+    "sep12Status": "ACCEPTED"
+  },
+  "payments": [
+    {
+      "label": "1 USDC to the anchor account",
+      "hash": "cf57970a9bb7420c9550f4c98e9a182448f1dc7f7c9ca2eba2b7dd3904d149f5",
+      "ledger": 6244485,
+      "link": "https://stellar.expert/explorer/testnet/tx/cf57970a9bb7420c9550f4c98e9a182448f1dc7f7c9ca2eba2b7dd3904d149f5",
+      "from": "GB2BH5TNW3DYHOL6ZDSCWBU7ZGDPVNFBPHXDI6BRTAYCDPSYS7WYJFG5",
+      "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+      "amount": "1 USDC",
+      "rpcStatus": "SUCCESS"
+    },
+    {
+      "label": "0.5 USDC to the anchor account, for a payout that expects 1 USDC",
+      "hash": "96d077c9f003f14be90e3af378a8eb8b8951405f27d0d4fac30fe22988eb31d8",
+      "ledger": 6244486,
+      "link": "https://stellar.expert/explorer/testnet/tx/96d077c9f003f14be90e3af378a8eb8b8951405f27d0d4fac30fe22988eb31d8",
+      "from": "GB2BH5TNW3DYHOL6ZDSCWBU7ZGDPVNFBPHXDI6BRTAYCDPSYS7WYJFG5",
+      "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+      "amount": "0.5 USDC",
+      "rpcStatus": "SUCCESS"
+    },
+    {
+      "label": "1 USDC to another account, not the anchor",
+      "hash": "e9376b1ba9d7e4c7c5990ceb886bdfb704a827448cd3004c9a734c1db5fde5f4",
+      "ledger": 6244487,
+      "link": "https://stellar.expert/explorer/testnet/tx/e9376b1ba9d7e4c7c5990ceb886bdfb704a827448cd3004c9a734c1db5fde5f4",
+      "from": "GB2BH5TNW3DYHOL6ZDSCWBU7ZGDPVNFBPHXDI6BRTAYCDPSYS7WYJFG5",
+      "to": "GDFKPWF2OZYE6RNQO36CRMPW7HIAX6PHBQNDPNNZY2JRNIRRY7RN5N5K",
+      "amount": "1 USDC",
+      "rpcStatus": "SUCCESS"
+    },
+    {
+      "label": "1 XLM to the anchor account: a real transaction with no USDC transfer",
+      "hash": "e8229b72a656b71ed59c301b0903cea20856a28efa993078e1b6f1f63e9a37ae",
+      "ledger": 6244488,
+      "link": "https://stellar.expert/explorer/testnet/tx/e8229b72a656b71ed59c301b0903cea20856a28efa993078e1b6f1f63e9a37ae",
+      "from": "GB2BH5TNW3DYHOL6ZDSCWBU7ZGDPVNFBPHXDI6BRTAYCDPSYS7WYJFG5",
+      "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+      "amount": "1 XLM",
+      "rpcStatus": "SUCCESS"
+    },
+    {
+      "label": "1 USDC to the anchor account, gated before the evidence core has ingested it",
+      "hash": "c14d72ebdfa0dc9a29d7e50cf646873b8c85004e5301e095e7842dae679b2148",
+      "ledger": 6244489,
+      "link": "https://stellar.expert/explorer/testnet/tx/c14d72ebdfa0dc9a29d7e50cf646873b8c85004e5301e095e7842dae679b2148",
+      "from": "GB2BH5TNW3DYHOL6ZDSCWBU7ZGDPVNFBPHXDI6BRTAYCDPSYS7WYJFG5",
+      "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+      "amount": "1 USDC",
+      "rpcStatus": "SUCCESS"
+    }
+  ],
+  "ingestion": [
+    {
+      "step": "start the stream at the current ledger",
+      "rpc": "https://soroban-testnet.stellar.org",
+      "status": "ok",
+      "transfersInserted": 0,
+      "throughLedger": 6244483,
+      "gaps": 0,
+      "issues": 0
+    },
+    {
+      "step": "ingestion while the RPC is unreachable",
+      "rpc": "http://127.0.0.1:9/",
+      "error": "fetch failed"
+    },
+    {
+      "step": "ingest the payments from the public RPC",
+      "rpc": "https://soroban-testnet.stellar.org",
+      "status": "ok",
+      "transfersInserted": 4,
+      "throughLedger": 6244489,
+      "gaps": 0,
+      "issues": 0
+    }
+  ],
+  "ingestedTransfers": [
+    {
+      "txHash": "cf57970a9bb7420c9550f4c98e9a182448f1dc7f7c9ca2eba2b7dd3904d149f5",
+      "ledger": 6244485,
+      "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+      "amountStroops": "10000000"
+    },
+    {
+      "txHash": "96d077c9f003f14be90e3af378a8eb8b8951405f27d0d4fac30fe22988eb31d8",
+      "ledger": 6244486,
+      "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+      "amountStroops": "5000000"
+    },
+    {
+      "txHash": "e9376b1ba9d7e4c7c5990ceb886bdfb704a827448cd3004c9a734c1db5fde5f4",
+      "ledger": 6244487,
+      "to": "GDFKPWF2OZYE6RNQO36CRMPW7HIAX6PHBQNDPNNZY2JRNIRRY7RN5N5K",
+      "amountStroops": "10000000"
+    },
+    {
+      "txHash": "c14d72ebdfa0dc9a29d7e50cf646873b8c85004e5301e095e7842dae679b2148",
+      "ledger": 6244489,
+      "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+      "amountStroops": "10000000"
+    }
+  ],
+  "payouts": [
+    {
+      "label": "transfer not yet ingested (ledger source behind the payment)",
+      "expected": "HOLD, then RELEASE once ingested",
+      "transactionId": "1b60f4d4-bb30-40ac-83e9-df8d0f9c52a9",
+      "stellarTransaction": "c14d72ebdfa0dc9a29d7e50cf646873b8c85004e5301e095e7842dae679b2148",
+      "link": "https://stellar.expert/explorer/testnet/tx/c14d72ebdfa0dc9a29d7e50cf646873b8c85004e5301e095e7842dae679b2148",
+      "amountExpected": "1 USDC",
+      "steps": [
+        {
+          "step": "pending_receiver event before ingestion",
+          "gate": "HOLD",
+          "reasons": [
+            "LEDGER_UNCONFIRMED"
+          ],
+          "ledger": {
+            "error": "no closed-ledger transfer for a Stellar transaction of this payout",
+            "status": "NOT_FOUND",
+            "expected": null,
+            "received": null,
+            "transfers": 0
+          },
+          "platformCalls": [],
+          "callError": null,
+          "latencyMs": 188
+        },
+        {
+          "step": "re-gate after the failed ingestion (no new decision: outcome unchanged)",
+          "gate": "HOLD",
+          "reasons": [
+            "LEDGER_UNCONFIRMED"
+          ],
+          "ledger": {
+            "error": "no closed-ledger transfer for a Stellar transaction of this payout",
+            "status": "NOT_FOUND",
+            "expected": null,
+            "received": null,
+            "transfers": 0
+          },
+          "platformCalls": [],
+          "callError": null,
+          "latencyMs": 188
+        },
+        {
+          "step": "re-gate after ingestion",
+          "gate": "RELEASE",
+          "reasons": [],
+          "ledger": {
+            "error": null,
+            "status": "CONFIRMED",
+            "expected": {
+              "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+              "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+              "amount": "10000000"
+            },
+            "received": "10000000",
+            "transfers": 1
+          },
+          "platformCalls": [
+            "notify_offchain_funds_sent"
+          ],
+          "callError": null,
+          "latencyMs": 5
+        }
+      ]
+    },
+    {
+      "label": "transfer confirmed in a closed ledger",
+      "expected": "RELEASE",
+      "transactionId": "f99970ae-8819-4294-9be4-8487060439b7",
+      "stellarTransaction": "cf57970a9bb7420c9550f4c98e9a182448f1dc7f7c9ca2eba2b7dd3904d149f5",
+      "link": "https://stellar.expert/explorer/testnet/tx/cf57970a9bb7420c9550f4c98e9a182448f1dc7f7c9ca2eba2b7dd3904d149f5",
+      "amountExpected": "1 USDC",
+      "steps": [
+        {
+          "step": "pending_receiver event after ingestion",
+          "gate": "RELEASE",
+          "reasons": [],
+          "ledger": {
+            "error": null,
+            "status": "CONFIRMED",
+            "expected": {
+              "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+              "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+              "amount": "10000000"
+            },
+            "received": "10000000",
+            "transfers": 1
+          },
+          "platformCalls": [
+            "notify_offchain_funds_sent"
+          ],
+          "callError": null,
+          "latencyMs": 135
+        }
+      ]
+    },
+    {
+      "label": "transfer short of amount_expected",
+      "expected": "HOLD",
+      "transactionId": "b27cca5f-a785-4ce7-9794-e0da3b12575c",
+      "stellarTransaction": "96d077c9f003f14be90e3af378a8eb8b8951405f27d0d4fac30fe22988eb31d8",
+      "link": "https://stellar.expert/explorer/testnet/tx/96d077c9f003f14be90e3af378a8eb8b8951405f27d0d4fac30fe22988eb31d8",
+      "amountExpected": "1 USDC",
+      "steps": [
+        {
+          "step": "pending_receiver event after ingestion",
+          "gate": "HOLD",
+          "reasons": [
+            "LEDGER_UNCONFIRMED"
+          ],
+          "ledger": {
+            "error": "closed-ledger transfers to the destination account are below amount_expected",
+            "status": "MISMATCH",
+            "expected": {
+              "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+              "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+              "amount": "10000000"
+            },
+            "received": "5000000",
+            "transfers": 1
+          },
+          "platformCalls": [],
+          "callError": null,
+          "latencyMs": 26
+        }
+      ]
+    },
+    {
+      "label": "transfer to the wrong account",
+      "expected": "HOLD",
+      "transactionId": "079bf046-da71-4a0f-b4d1-8e2dc07355b0",
+      "stellarTransaction": "e9376b1ba9d7e4c7c5990ceb886bdfb704a827448cd3004c9a734c1db5fde5f4",
+      "link": "https://stellar.expert/explorer/testnet/tx/e9376b1ba9d7e4c7c5990ceb886bdfb704a827448cd3004c9a734c1db5fde5f4",
+      "amountExpected": "1 USDC",
+      "steps": [
+        {
+          "step": "pending_receiver event after ingestion",
+          "gate": "HOLD",
+          "reasons": [
+            "LEDGER_UNCONFIRMED"
+          ],
+          "ledger": {
+            "error": "closed-ledger transfers to the destination account are below amount_expected",
+            "status": "MISMATCH",
+            "expected": {
+              "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+              "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+              "amount": "10000000"
+            },
+            "received": "0",
+            "transfers": 1
+          },
+          "platformCalls": [],
+          "callError": null,
+          "latencyMs": 25
+        }
+      ]
+    },
+    {
+      "label": "no USDC transfer in the Stellar transaction",
+      "expected": "HOLD",
+      "transactionId": "af4867d6-2518-46c9-9cbc-c4f925de31b8",
+      "stellarTransaction": "e8229b72a656b71ed59c301b0903cea20856a28efa993078e1b6f1f63e9a37ae",
+      "link": "https://stellar.expert/explorer/testnet/tx/e8229b72a656b71ed59c301b0903cea20856a28efa993078e1b6f1f63e9a37ae",
+      "amountExpected": "1 USDC",
+      "steps": [
+        {
+          "step": "pending_receiver event after ingestion",
+          "gate": "HOLD",
+          "reasons": [
+            "LEDGER_UNCONFIRMED"
+          ],
+          "ledger": {
+            "error": "no closed-ledger transfer for a Stellar transaction of this payout",
+            "status": "NOT_FOUND",
+            "expected": null,
+            "received": null,
+            "transfers": 0
+          },
+          "platformCalls": [],
+          "callError": null,
+          "latencyMs": 7
+        }
+      ]
+    }
+  ],
+  "platformCalls": [
+    {
+      "method": "notify_offchain_funds_sent",
+      "payout": "transfer confirmed in a closed ledger"
+    },
+    {
+      "method": "notify_offchain_funds_sent",
+      "payout": "transfer not yet ingested (ledger source behind the payment)"
+    }
+  ],
+  "checks": [
+    {
+      "name": "receiver business accepted by KYB",
+      "ok": true
+    },
+    {
+      "name": "every payment is a successful testnet transaction",
+      "ok": true
+    },
+    {
+      "name": "the evidence core ingested the four USDC transfers and nothing else",
+      "ok": true
+    },
+    {
+      "name": "confirmed transfer released once",
+      "ok": true
+    },
+    {
+      "name": "short transfer held",
+      "ok": true
+    },
+    {
+      "name": "transfer to the wrong account held",
+      "ok": true
+    },
+    {
+      "name": "transaction with no USDC transfer held",
+      "ok": true
+    },
+    {
+      "name": "ingestion against an unreachable RPC failed and released nothing",
+      "ok": true
+    },
+    {
+      "name": "transfer gated before ingestion held, then released once after ingestion",
+      "ok": true
+    },
+    {
+      "name": "every hold carries LEDGER_UNCONFIRMED and no release carries a reason",
+      "ok": true
+    },
+    {
+      "name": "every gate decision under 2 s",
+      "ok": true
+    }
+  ]
+}

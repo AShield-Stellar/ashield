@@ -1,0 +1,361 @@
+{
+  "generatedAt": "2026-12-14T11:19:02.366Z",
+  "setup": {
+    "anchorPlatform": "mock JSON-RPC recorder; the reference Anchor Platform 5.0.1 run is sep31-testnet-run.json",
+    "kybProvider": "STUB: Sumsub sandbox held (no credentials); provider evidence is simulated",
+    "registry": "GLEIF API, live",
+    "sanctions": {
+      "source": "OFAC SDN, live download",
+      "version": "2026-12-10:741826d2ddc3ec60",
+      "checkedAt": "2026-12-14T06:35:37.428Z",
+      "entries": 19635
+    },
+    "ledger": "stub ledger rows in the evidence-core transfer shape; the real evidence core runs in ledger-check-testnet.json and sep31-testnet-run.json"
+  },
+  "customers": [
+    {
+      "label": "receiving business with LEI (GLEIF itself)",
+      "sep12Status": "ACCEPTED",
+      "decision": {
+        "state": "APPROVED",
+        "reasons": [],
+        "policy": "kyb-policy-1"
+      },
+      "kybLatencyMs": 1408
+    },
+    {
+      "label": "sending business, no LEI",
+      "sep12Status": "ACCEPTED",
+      "decision": {
+        "state": "APPROVED",
+        "reasons": [],
+        "policy": "kyb-policy-1"
+      },
+      "kybLatencyMs": 335
+    },
+    {
+      "label": "sending business whose name is on the SDN list (entity)",
+      "sep12Status": "REJECTED",
+      "decision": {
+        "state": "REJECTED",
+        "reasons": [
+          "SANCTIONS_POSSIBLE_MATCH"
+        ],
+        "policy": "manual-review"
+      },
+      "kybLatencyMs": 644
+    },
+    {
+      "label": "business that omitted its country",
+      "sep12Status": "ACCEPTED",
+      "decision": {
+        "state": "APPROVED",
+        "reasons": [],
+        "policy": "kyb-policy-1"
+      },
+      "kybLatencyMs": 334
+    },
+    {
+      "label": "business onboarded during a KYB provider outage",
+      "sep12Status": "PROCESSING",
+      "decision": {
+        "state": "UNAVAILABLE",
+        "reasons": [
+          "PROVIDER_UNAVAILABLE"
+        ],
+        "policy": "kyb-policy-1"
+      },
+      "kybLatencyMs": 348
+    }
+  ],
+  "payouts": [
+    {
+      "label": "approved counterparties, clean screening, confirmed transfer",
+      "expected": "RELEASE",
+      "steps": [
+        {
+          "step": "pending_receiver event",
+          "gate": "RELEASE",
+          "reasons": [],
+          "actions": [
+            "notify_offchain_funds_sent"
+          ],
+          "actionError": null,
+          "latencyMs": 17
+        }
+      ]
+    },
+    {
+      "label": "sender on the SDN list",
+      "expected": "REVIEW then REJECT after KYB review",
+      "steps": [
+        {
+          "step": "pending_receiver event",
+          "gate": "REVIEW",
+          "reasons": [
+            "KYB_REVIEW",
+            "SANCTIONS_POSSIBLE_MATCH"
+          ],
+          "actions": [],
+          "actionError": null,
+          "latencyMs": 10
+        },
+        {
+          "step": "KYB review: REJECTED",
+          "gate": "REJECT",
+          "reasons": [
+            "KYB_REJECTED",
+            "SANCTIONS_POSSIBLE_MATCH"
+          ],
+          "actions": [
+            "notify_transaction_error"
+          ],
+          "actionError": null,
+          "latencyMs": 10
+        }
+      ]
+    },
+    {
+      "label": "receiver missing KYB data",
+      "expected": "HOLD then RELEASE after the data arrives",
+      "steps": [
+        {
+          "step": "pending_receiver event",
+          "gate": "HOLD",
+          "reasons": [
+            "KYB_NEEDS_INFO"
+          ],
+          "actions": [
+            "notify_customer_info_updated"
+          ],
+          "actionError": null,
+          "latencyMs": 8
+        },
+        {
+          "step": "customer completed SEP-12 data",
+          "gate": "RELEASE",
+          "reasons": [],
+          "actions": [
+            "notify_customer_info_updated",
+            "notify_offchain_funds_sent"
+          ],
+          "actionError": null,
+          "latencyMs": 7
+        }
+      ]
+    },
+    {
+      "label": "KYB provider outage",
+      "expected": "HOLD",
+      "steps": [
+        {
+          "step": "pending_receiver event",
+          "gate": "HOLD",
+          "reasons": [
+            "KYB_UNAVAILABLE"
+          ],
+          "actions": [],
+          "actionError": null,
+          "latencyMs": 13
+        },
+        {
+          "step": "re-gate job after recovery",
+          "gate": "HOLD",
+          "reasons": [
+            "KYB_UNAVAILABLE"
+          ],
+          "actions": [],
+          "actionError": null,
+          "latencyMs": 13
+        }
+      ]
+    },
+    {
+      "label": "sanctions list older than 24 h",
+      "expected": "HOLD then RELEASE after the list is fresh",
+      "steps": [
+        {
+          "step": "pending_receiver event",
+          "gate": "HOLD",
+          "reasons": [
+            "PROVIDER_UNAVAILABLE"
+          ],
+          "actions": [],
+          "actionError": null,
+          "latencyMs": 7
+        },
+        {
+          "step": "re-gate job after recovery",
+          "gate": "RELEASE",
+          "reasons": [],
+          "actions": [
+            "notify_offchain_funds_sent"
+          ],
+          "actionError": null,
+          "latencyMs": 6
+        }
+      ]
+    },
+    {
+      "label": "evidence core unreachable",
+      "expected": "HOLD then RELEASE after recovery",
+      "steps": [
+        {
+          "step": "pending_receiver event",
+          "gate": "HOLD",
+          "reasons": [
+            "LEDGER_UNCONFIRMED"
+          ],
+          "actions": [],
+          "actionError": null,
+          "latencyMs": 7
+        },
+        {
+          "step": "re-gate job after recovery",
+          "gate": "RELEASE",
+          "reasons": [],
+          "actions": [
+            "notify_offchain_funds_sent"
+          ],
+          "actionError": null,
+          "latencyMs": 6
+        }
+      ]
+    },
+    {
+      "label": "Anchor Platform down at release",
+      "expected": "RELEASE recorded with a call error, retried once",
+      "steps": [
+        {
+          "step": "pending_receiver event",
+          "gate": "RELEASE",
+          "reasons": [],
+          "actions": [
+            "notify_offchain_funds_sent"
+          ],
+          "actionError": "platform HTTP 503",
+          "latencyMs": 8
+        },
+        {
+          "step": "re-gate job after recovery",
+          "gate": "RELEASE",
+          "reasons": [],
+          "actions": [
+            "notify_offchain_funds_sent"
+          ],
+          "actionError": null,
+          "latencyMs": 6
+        }
+      ]
+    },
+    {
+      "label": "platform completes a payout AShield held",
+      "expected": "HOLD, then bypass flagged",
+      "steps": [
+        {
+          "step": "pending_receiver event",
+          "gate": "HOLD",
+          "reasons": [
+            "LEDGER_UNCONFIRMED"
+          ],
+          "actions": [],
+          "actionError": null,
+          "latencyMs": 6
+        }
+      ]
+    }
+  ],
+  "regatedAfterRecovery": 7,
+  "platformCalls": [
+    {
+      "method": "notify_offchain_funds_sent",
+      "payout": "approved counterparties, clean screening, confirmed transfer"
+    },
+    {
+      "method": "notify_transaction_error",
+      "payout": "sender on the SDN list"
+    },
+    {
+      "method": "notify_customer_info_updated",
+      "payout": "receiver missing KYB data"
+    },
+    {
+      "method": "notify_customer_info_updated",
+      "payout": "receiver missing KYB data"
+    },
+    {
+      "method": "notify_offchain_funds_sent",
+      "payout": "receiver missing KYB data"
+    },
+    {
+      "method": "notify_offchain_funds_sent",
+      "payout": "evidence core unreachable"
+    },
+    {
+      "method": "notify_offchain_funds_sent",
+      "payout": "Anchor Platform down at release"
+    },
+    {
+      "method": "notify_offchain_funds_sent",
+      "payout": "sanctions list older than 24 h"
+    }
+  ],
+  "checks": [
+    {
+      "name": "receiver with LEI accepted",
+      "ok": true
+    },
+    {
+      "name": "sender without LEI accepted",
+      "ok": true
+    },
+    {
+      "name": "SDN-listed sender sent to review with SANCTIONS_POSSIBLE_MATCH, then rejected by a reviewer",
+      "ok": true
+    },
+    {
+      "name": "missing data gives SEP-12 NEEDS_INFO, then ACCEPTED",
+      "ok": true
+    },
+    {
+      "name": "every automated KYB decision under 60 s",
+      "ok": true
+    },
+    {
+      "name": "happy path released once",
+      "ok": true
+    },
+    {
+      "name": "SDN case REVIEW then REJECT via notify_transaction_error",
+      "ok": true
+    },
+    {
+      "name": "missing data HOLD then RELEASE",
+      "ok": true
+    },
+    {
+      "name": "KYB provider outage holds",
+      "ok": true
+    },
+    {
+      "name": "stale list holds, releases after refresh",
+      "ok": true
+    },
+    {
+      "name": "evidence-core outage holds, releases after recovery",
+      "ok": true
+    },
+    {
+      "name": "platform outage recorded and retried once",
+      "ok": true
+    },
+    {
+      "name": "bypass flagged",
+      "ok": true
+    },
+    {
+      "name": "no payout released while any check was stale, unavailable or unconfirmed",
+      "ok": true
+    }
+  ]
+}

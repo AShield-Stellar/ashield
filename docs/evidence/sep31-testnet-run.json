@@ -1,0 +1,572 @@
+{
+  "generatedAt": "2026-12-14T11:17:36.823Z",
+  "network": {
+    "passphrase": "Test SDF Network ; September 2015",
+    "rpc": "https://soroban-testnet.stellar.org",
+    "horizon": "https://horizon-testnet.stellar.org"
+  },
+  "setup": {
+    "anchorPlatform": "reference stellar/anchor-platform:5.0.1 in Docker on localhost (SEP server, Platform API, event processor, Stellar observer), compose file docker/compose.yaml",
+    "images": [
+      {
+        "image": "stellar/anchor-platform:5.0.1",
+        "digest": "sha256:854f6ac27069a4b0139bd268b1c33dfdddfee96d8cf050bf0142524b863a152b",
+        "sizeMB": 1382
+      },
+      {
+        "image": "postgres:15.2-alpine",
+        "digest": "sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c",
+        "sizeMB": 343
+      },
+      {
+        "image": "confluentinc/cp-kafka:7.4.3",
+        "digest": "sha256:fc6a642d0ab00c52bb7240beca4a02097575416d57594a9ffb1a4fc2b06ff2de",
+        "sizeMB": 1356
+      }
+    ],
+    "containersDuringRun": [
+      "db running",
+      "kafka running",
+      "platform running"
+    ],
+    "aShield": "in-process AShield app behind 127.0.0.1:8081 as callback_api.base_url; Platform API http://127.0.0.1:8085/ with api_key auth",
+    "anchorBusinessServerStandIn": "AShield is not a whole business server. Two things 5.0.1 needs for SEP-31 are done by this script, standing in for the anchor: GET /rate on the callback URL (answered price 1, no fee) and the request_onchain_funds RPC after transaction_created.",
+    "companyDataIntake": "out-of-band: 5.0.1 drops SEP-9 organization.* on SEP-12 PUT /customer, so each business was registered through the platform (id, account, memo, type) and its organization.* fields were then sent to AShield PUT /customer directly",
+    "kybProvider": "recorded provider double, not a live provider: no Sumsub sandbox account exists, so every review answers GREEN with one resolved owner",
+    "registry": "GLEIF API, live",
+    "sanctions": {
+      "source": "OFAC SDN",
+      "version": "2026-12-10:741826d2ddc3ec60",
+      "checkedAt": "2026-12-14T11:09:29.008Z"
+    },
+    "ledger": "@revrecon/evidence-core 0.1.0 ingesting USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5 transfers to the distribution account from https://soroban-testnet.stellar.org"
+  },
+  "accounts": {
+    "sendingAnchor": "GB2BH5TNW3DYHOL6ZDSCWBU7ZGDPVNFBPHXDI6BRTAYCDPSYS7WYJFG5",
+    "distribution": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+    "sep10SigningKey": "GDNLJ4TMZBGVC2ESLDJZ2Q4N2UDVZEPFKPOXLEITCIA4H3F3UCMKAHWD"
+  },
+  "callbacksReceived": {
+    "GET /customer": 16,
+    "PUT /customer": 3,
+    "POST /event": 11,
+    "GET /rate": 2
+  },
+  "rateRequestsAnsweredByStandIn": [
+    {
+      "sellAsset": "stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "sellAmount": "1"
+    },
+    {
+      "sellAsset": "stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "sellAmount": "1"
+    }
+  ],
+  "customers": [
+    {
+      "label": "sending business",
+      "type": "sep31-sender",
+      "id": "d0e396b0-6ad9-4aa4-a545-ff00fc730873",
+      "viaPlatformSep12": {
+        "putStatus": 202,
+        "statusAfterPut": "NEEDS_INFO",
+        "missingFields": [
+          "organization.name",
+          "organization.address_country_code",
+          "organization.registration_number",
+          "organization.lei",
+          "organization.director_name",
+          "organization.shareholder_name"
+        ]
+      },
+      "outOfBandIntake": [
+        "organization.name",
+        "organization.address_country_code"
+      ],
+      "sep12StatusViaPlatform": "ACCEPTED",
+      "decision": {
+        "state": "APPROVED",
+        "reasons": [],
+        "policy": "kyb-policy-1",
+        "latencyMs": 1134
+      }
+    },
+    {
+      "label": "receiving business with an LEI (GLEIF itself)",
+      "type": "sep31-receiver",
+      "id": "af2102b8-8594-4e6a-9aaf-81a623aaabed",
+      "viaPlatformSep12": {
+        "putStatus": 202,
+        "statusAfterPut": "NEEDS_INFO",
+        "missingFields": [
+          "organization.name",
+          "organization.address_country_code",
+          "organization.registration_number",
+          "organization.lei",
+          "organization.director_name",
+          "organization.shareholder_name"
+        ]
+      },
+      "outOfBandIntake": [
+        "organization.name",
+        "organization.address_country_code",
+        "organization.registration_number",
+        "organization.lei"
+      ],
+      "sep12StatusViaPlatform": "ACCEPTED",
+      "decision": {
+        "state": "APPROVED",
+        "reasons": [],
+        "policy": "kyb-policy-1",
+        "latencyMs": 1225
+      }
+    },
+    {
+      "label": "receiving business whose name is on the OFAC SDN list",
+      "type": "sep31-receiver",
+      "id": "c2f49c1b-a00d-4e43-9144-3defd342511b",
+      "viaPlatformSep12": {
+        "putStatus": 202,
+        "statusAfterPut": "NEEDS_INFO",
+        "missingFields": [
+          "organization.name",
+          "organization.address_country_code",
+          "organization.registration_number",
+          "organization.lei",
+          "organization.director_name",
+          "organization.shareholder_name"
+        ]
+      },
+      "outOfBandIntake": [
+        "organization.name",
+        "organization.address_country_code"
+      ],
+      "sep12StatusViaPlatform": "PROCESSING",
+      "decision": {
+        "state": "REVIEW",
+        "reasons": [
+          "SANCTIONS_POSSIBLE_MATCH"
+        ],
+        "policy": "kyb-policy-1",
+        "latencyMs": 675
+      }
+    }
+  ],
+  "payouts": [
+    {
+      "label": "approved businesses, clean screening, transfer confirmed on testnet",
+      "expected": "RELEASE, platform transaction completed",
+      "platformTransactionId": "fa8f5c95-1d2f-4494-8643-24934eb0e19d",
+      "receiver": "receiving business with an LEI (GLEIF itself)",
+      "deposit": {
+        "account": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+        "memoType": "id",
+        "memo": "1447999365"
+      },
+      "payment": {
+        "hash": "64daf4f455cd17eeb8665bb4f4493fe986b887cfc1b1830ea7718acf47875926",
+        "ledger": 6244674,
+        "link": "https://stellar.expert/explorer/testnet/tx/64daf4f455cd17eeb8665bb4f4493fe986b887cfc1b1830ea7718acf47875926",
+        "amount": "1 USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "platformStatuses": [
+        {
+          "at": "2026-12-14T11:16:56.391Z",
+          "status": "pending_receiver"
+        },
+        {
+          "at": "2026-12-14T11:16:58.683Z",
+          "status": "pending_sender"
+        },
+        {
+          "at": "2026-12-14T11:17:05.426Z",
+          "status": "pending_receiver"
+        },
+        {
+          "at": "2026-12-14T11:17:07.436Z",
+          "status": "completed"
+        }
+      ],
+      "review": null,
+      "gateDecisions": [
+        {
+          "at": "2026-12-14T11:16:56.303Z",
+          "gate": "HOLD",
+          "reasons": [
+            "LEDGER_UNCONFIRMED"
+          ],
+          "policy": "gate-policy-2",
+          "platformCalls": [],
+          "callError": null,
+          "latencyMs": 51,
+          "platformStatusSeen": "pending_receiver",
+          "kyb": [
+            {
+              "role": "receiver",
+              "standing": "APPROVED",
+              "customerId": "af2102b8-8594-4e6a-9aaf-81a623aaabed",
+              "decisionId": 9
+            },
+            {
+              "role": "sender",
+              "standing": "APPROVED",
+              "customerId": "d0e396b0-6ad9-4aa4-a545-ff00fc730873",
+              "decisionId": 8
+            }
+          ],
+          "names": {
+            "status": "CLEAR",
+            "matches": 0
+          },
+          "ledger": {
+            "error": "payout has no Stellar transaction",
+            "status": "NOT_FOUND",
+            "expected": null,
+            "received": null,
+            "transfers": 0
+          },
+          "reviewer": null
+        },
+        {
+          "at": "2026-12-14T11:17:06.036Z",
+          "gate": "RELEASE",
+          "reasons": [],
+          "policy": "gate-policy-2",
+          "platformCalls": [
+            "notify_offchain_funds_sent"
+          ],
+          "callError": null,
+          "latencyMs": 37,
+          "platformStatusSeen": "pending_receiver",
+          "kyb": [
+            {
+              "role": "receiver",
+              "standing": "APPROVED",
+              "customerId": "af2102b8-8594-4e6a-9aaf-81a623aaabed",
+              "decisionId": 9
+            },
+            {
+              "role": "sender",
+              "standing": "APPROVED",
+              "customerId": "d0e396b0-6ad9-4aa4-a545-ff00fc730873",
+              "decisionId": 8
+            }
+          ],
+          "names": {
+            "status": "CLEAR",
+            "matches": 0
+          },
+          "ledger": {
+            "error": null,
+            "status": "CONFIRMED",
+            "expected": {
+              "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+              "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+              "amount": "10000000"
+            },
+            "received": "10000000",
+            "transfers": 1
+          },
+          "reviewer": null
+        }
+      ],
+      "platformTransaction": {
+        "id": "fa8f5c95-1d2f-4494-8643-24934eb0e19d",
+        "sep": "31",
+        "kind": "receive",
+        "status": "completed",
+        "amount_expected": {
+          "amount": "1",
+          "asset": "stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount_in": {
+          "amount": "1.0000000",
+          "asset": "stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount_out": {
+          "amount": "1",
+          "asset": "stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "destination_account": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+        "memo": "1447999365",
+        "memo_type": "id",
+        "started_at": "2026-12-14T11:16:54.461611Z",
+        "transfer_received_at": "2026-12-14T11:17:03Z",
+        "completed_at": "2026-12-14T11:17:06.093747Z",
+        "message": "AShield gate: RELEASE",
+        "stellar_transactions": [
+          "64daf4f455cd17eeb8665bb4f4493fe986b887cfc1b1830ea7718acf47875926"
+        ]
+      },
+      "bypassFlagged": false
+    },
+    {
+      "label": "receiver under KYB review for an SDN name match",
+      "expected": "HOLD, then REVIEW, then REJECT after the reviewer rejects the business; platform transaction error",
+      "platformTransactionId": "3292c4f5-195d-4973-960f-e473ae419ec3",
+      "receiver": "receiving business whose name is on the OFAC SDN list",
+      "deposit": {
+        "account": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+        "memoType": "id",
+        "memo": "123507206"
+      },
+      "payment": {
+        "hash": "1e827b18f4280d328d64078cba02a7803f016b36ade4a2acb4c7cac41a1e3924",
+        "ledger": 6244676,
+        "link": "https://stellar.expert/explorer/testnet/tx/1e827b18f4280d328d64078cba02a7803f016b36ade4a2acb4c7cac41a1e3924",
+        "amount": "1 USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "platformStatuses": [
+        {
+          "at": "2026-12-14T11:17:09.575Z",
+          "status": "pending_receiver"
+        },
+        {
+          "at": "2026-12-14T11:17:10.639Z",
+          "status": "pending_sender"
+        },
+        {
+          "at": "2026-12-14T11:17:15.392Z",
+          "status": "pending_receiver"
+        },
+        {
+          "at": "2026-12-14T11:17:18.138Z",
+          "status": "error"
+        }
+      ],
+      "review": {
+        "requestedAt": "2026-12-14T11:17:16.957Z",
+        "route": "POST /reviews/kyb/:customerId",
+        "httpStatus": 200,
+        "state": "REJECTED"
+      },
+      "gateDecisions": [
+        {
+          "at": "2026-12-14T11:17:09.545Z",
+          "gate": "HOLD",
+          "reasons": [
+            "LEDGER_UNCONFIRMED",
+            "KYB_REVIEW",
+            "SANCTIONS_POSSIBLE_MATCH"
+          ],
+          "policy": "gate-policy-2",
+          "platformCalls": [],
+          "callError": null,
+          "latencyMs": 24,
+          "platformStatusSeen": "pending_receiver",
+          "kyb": [
+            {
+              "role": "receiver",
+              "standing": "REVIEW",
+              "customerId": "c2f49c1b-a00d-4e43-9144-3defd342511b",
+              "decisionId": 10
+            },
+            {
+              "role": "sender",
+              "standing": "APPROVED",
+              "customerId": "d0e396b0-6ad9-4aa4-a545-ff00fc730873",
+              "decisionId": 8
+            }
+          ],
+          "names": {
+            "status": "POSSIBLE_MATCH",
+            "matches": 1
+          },
+          "ledger": {
+            "error": "payout has no Stellar transaction",
+            "status": "NOT_FOUND",
+            "expected": null,
+            "received": null,
+            "transfers": 0
+          },
+          "reviewer": null
+        },
+        {
+          "at": "2026-12-14T11:17:15.533Z",
+          "gate": "REVIEW",
+          "reasons": [
+            "KYB_REVIEW",
+            "SANCTIONS_POSSIBLE_MATCH"
+          ],
+          "policy": "gate-policy-2",
+          "platformCalls": [],
+          "callError": null,
+          "latencyMs": 15,
+          "platformStatusSeen": "pending_receiver",
+          "kyb": [
+            {
+              "role": "receiver",
+              "standing": "REVIEW",
+              "customerId": "c2f49c1b-a00d-4e43-9144-3defd342511b",
+              "decisionId": 10
+            },
+            {
+              "role": "sender",
+              "standing": "APPROVED",
+              "customerId": "d0e396b0-6ad9-4aa4-a545-ff00fc730873",
+              "decisionId": 8
+            }
+          ],
+          "names": {
+            "status": "POSSIBLE_MATCH",
+            "matches": 1
+          },
+          "ledger": {
+            "error": null,
+            "status": "CONFIRMED",
+            "expected": {
+              "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+              "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+              "amount": "10000000"
+            },
+            "received": "10000000",
+            "transfers": 1
+          },
+          "reviewer": null
+        },
+        {
+          "at": "2026-12-14T11:17:16.961Z",
+          "gate": "REJECT",
+          "reasons": [
+            "KYB_REJECTED",
+            "SANCTIONS_POSSIBLE_MATCH"
+          ],
+          "policy": "gate-policy-2",
+          "platformCalls": [
+            "notify_transaction_error"
+          ],
+          "callError": null,
+          "latencyMs": 9,
+          "platformStatusSeen": "pending_receiver",
+          "kyb": [
+            {
+              "role": "receiver",
+              "standing": "REJECTED",
+              "customerId": "c2f49c1b-a00d-4e43-9144-3defd342511b",
+              "decisionId": 11
+            },
+            {
+              "role": "sender",
+              "standing": "APPROVED",
+              "customerId": "d0e396b0-6ad9-4aa4-a545-ff00fc730873",
+              "decisionId": 8
+            }
+          ],
+          "names": {
+            "status": "POSSIBLE_MATCH",
+            "matches": 1
+          },
+          "ledger": {
+            "error": null,
+            "status": "CONFIRMED",
+            "expected": {
+              "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+              "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+              "amount": "10000000"
+            },
+            "received": "10000000",
+            "transfers": 1
+          },
+          "reviewer": null
+        }
+      ],
+      "platformTransaction": {
+        "id": "3292c4f5-195d-4973-960f-e473ae419ec3",
+        "sep": "31",
+        "kind": "receive",
+        "status": "error",
+        "amount_expected": {
+          "amount": "1",
+          "asset": "stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount_in": {
+          "amount": "1.0000000",
+          "asset": "stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount_out": {
+          "amount": "1",
+          "asset": "stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "destination_account": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+        "memo": "123507206",
+        "memo_type": "id",
+        "started_at": "2026-12-14T11:17:08.500171Z",
+        "transfer_received_at": "2026-12-14T11:17:13Z",
+        "message": "AShield gate: REJECT (KYB_REJECTED, SANCTIONS_POSSIBLE_MATCH)",
+        "stellar_transactions": [
+          "1e827b18f4280d328d64078cba02a7803f016b36ade4a2acb4c7cac41a1e3924"
+        ]
+      },
+      "bypassFlagged": false
+    }
+  ],
+  "ingestedTransfers": [
+    {
+      "txHash": "64daf4f455cd17eeb8665bb4f4493fe986b887cfc1b1830ea7718acf47875926",
+      "ledger": 6244674,
+      "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+      "amountStroops": "10000000",
+      "memoType": "id",
+      "memo": "1447999365"
+    },
+    {
+      "txHash": "1e827b18f4280d328d64078cba02a7803f016b36ade4a2acb4c7cac41a1e3924",
+      "ledger": 6244676,
+      "to": "GBEKNU77GAMP4PM4JSZCRGJORGIIWNXYBG25ECY6LOTSIJ7YCJQQ7P7X",
+      "amountStroops": "10000000",
+      "memoType": "id",
+      "memo": "123507206"
+    }
+  ],
+  "ledgerIngestionErrors": [],
+  "checks": [
+    {
+      "name": "SEP-10 token issued by the platform for the sending account",
+      "ok": true
+    },
+    {
+      "name": "5.0.1 drops organization.* on SEP-12 PUT: every business was NEEDS_INFO at AShield until the out-of-band intake",
+      "ok": true
+    },
+    {
+      "name": "sending and clean receiving business ACCEPTED through the platform SEP-12",
+      "ok": true
+    },
+    {
+      "name": "SDN-listed business in review (SEP-12 PROCESSING) with SANCTIONS_POSSIBLE_MATCH",
+      "ok": true
+    },
+    {
+      "name": "release path: pending_receiver, pending_sender, pending_receiver, completed",
+      "ok": true
+    },
+    {
+      "name": "release path: gate HOLD (no transfer yet) then RELEASE with a confirmed transfer, applied by notify_offchain_funds_sent",
+      "ok": true
+    },
+    {
+      "name": "release path: the confirmed transfer is the real payment",
+      "ok": true
+    },
+    {
+      "name": "release path: not flagged as a gate bypass",
+      "ok": true
+    },
+    {
+      "name": "the evidence core ingested exactly the two payments",
+      "ok": true
+    },
+    {
+      "name": "stopped path: never completed, ends in error",
+      "ok": true
+    },
+    {
+      "name": "stopped path: gate HOLD, REVIEW, then REJECT applied by notify_transaction_error",
+      "ok": true
+    },
+    {
+      "name": "no release carries a reason",
+      "ok": true
+    }
+  ]
+}

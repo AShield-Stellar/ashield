@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Decisions — AShield</title><style>body{font:16px/1.5 system-ui,sans-serif;margin:0 auto;max-width:72rem;padding:1rem;color:#111;background:#fff}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#ff0;padding:.5rem}
+table{border-collapse:collapse;width:100%;margin:.5rem 0 1.5rem}caption{text-align:left;font-weight:600;padding:.25rem 0}
+th,td{border:1px solid #888;padding:.25rem .5rem;text-align:left;vertical-align:top}th{background:#eee}
+pre{background:#f4f4f4;border:1px solid #888;padding:1rem;overflow:auto;white-space:pre-wrap}
+a{color:#0645ad}a:focus{outline:3px solid #000}[role=alert]{border:3px solid #000;padding:.5rem 1rem}
+.gate{font-weight:700}</style></head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><p><a href="/dashboard">AShield decisions</a> · tenant demo-anchor</p></header>
+<main id="main">
+<h1>Decisions</h1>
+<section id="alerts" aria-labelledby="h-alerts"><h2 id="h-alerts">Gate bypass alerts</h2><div role="alert"><p>Payouts completed without an AShield RELEASE:</p><ul><li>64e410f4-6890-4c93-be9a-3053fe880bc3 (detected 2026-12-14T11:19:02.356Z)</li></ul></div></section>
+<section id="queue" aria-labelledby="h-queue"><h2 id="h-queue">Review queue</h2><p>No exceptions waiting for review.</p></section>
+<section id="kyb" aria-labelledby="h-kyb"><h2 id="h-kyb">KYB decisions</h2><table><caption>KYB decisions, newest first</caption><thead><tr><th scope="col">Decision</th><th scope="col">Customer</th><th scope="col">Organization</th><th scope="col">State</th><th scope="col">Reason codes</th><th scope="col">Policy</th><th scope="col">Latency (ms)</th><th scope="col">Decided</th></tr></thead><tbody>
+<tr><td><a href="/dashboard/kyb/18">#18</a></td><td>a6056369-5d28-4f63-a383-68d5d82da19c</td><td>Outage Drill AG</td><td><span class="gate">UNAVAILABLE</span></td><td>PROVIDER_UNAVAILABLE</td><td>kyb-policy-1</td><td>348</td><td>2026-12-14T11:19:02.269Z</td></tr>
+<tr><td><a href="/dashboard/kyb/17">#17</a></td><td>00062c69-5f4e-41d0-9832-00b02e6b3c5d</td><td>Half Data Trading Ltd</td><td><span class="gate">APPROVED</span></td><td>none</td><td>kyb-policy-1</td><td>334</td><td>2026-12-14T11:19:01.907Z</td></tr>
+<tr><td><a href="/dashboard/kyb/16">#16</a></td><td>d635243b-b7aa-4e9d-b19f-4b52e7293a28</td><td>ANGLO-CARIBBEAN CO., LTD.</td><td><span class="gate">REJECTED</span></td><td>SANCTIONS_POSSIBLE_MATCH</td><td>manual-review</td><td>0</td><td>2026-12-14T11:19:01.537Z</td></tr>
+<tr><td><a href="/dashboard/kyb/15">#15</a></td><td>d635243b-b7aa-4e9d-b19f-4b52e7293a28</td><td>ANGLO-CARIBBEAN CO., LTD.</td><td><span class="gate">REVIEW</span></td><td>SANCTIONS_POSSIBLE_MATCH</td><td>kyb-policy-1</td><td>644</td><td>2026-12-14T11:19:01.488Z</td></tr>
+<tr><td><a href="/dashboard/kyb/14">#14</a></td><td>a4deabea-a367-4946-9bb4-ddd09905d3cd</td><td>Demo Sending Anchor GmbH</td><td><span class="gate">APPROVED</span></td><td>none</td><td>kyb-policy-1</td><td>335</td><td>2026-12-14T11:19:00.839Z</td></tr>
+<tr><td><a href="/dashboard/kyb/13">#13</a></td><td>269ab4ec-f96b-4cb3-be31-b57ce50b7cb4</td><td>Global Legal Entity Identifier Foundation</td><td><span class="gate">APPROVED</span></td><td>none</td><td>kyb-policy-1</td><td>1408</td><td>2026-12-14T11:19:00.498Z</td></tr>
+</tbody></table></section>
+<section id="gate" aria-labelledby="h-gate"><h2 id="h-gate">Payout gate decisions</h2><table><caption>Payout gate decisions, newest first</caption><thead><tr><th scope="col">Decision</th><th scope="col">Transaction</th><th scope="col">Gate</th><th scope="col">Reason codes</th><th scope="col">Platform calls</th><th scope="col">Call error</th><th scope="col">Policy</th><th scope="col">Latency (ms)</th><th scope="col">Decided</th></tr></thead><tbody>
+<tr><td><a href="/dashboard/gate/42">#42</a></td><td>64e410f4-6890-4c93-be9a-3053fe880bc3</td><td><span class="gate">HOLD</span></td><td>LEDGER_UNCONFIRMED</td><td>none</td><td>none</td><td>gate-policy-2</td><td>6</td><td>2026-12-14T11:19:02.348Z</td></tr>
+<tr><td><a href="/dashboard/gate/41">#41</a></td><td>7708607b-b130-4795-b099-85fe33af2746</td><td><span class="gate">RELEASE</span></td><td>none</td><td>notify_offchain_funds_sent</td><td>none</td><td>gate-policy-2</td><td>6</td><td>2026-12-14T11:19:02.340Z</td></tr>
+<tr><td><a href="/dashboard/gate/40">#40</a></td><td>6b6ca261-ddad-46d4-92c1-a8c0ab7ddca6</td><td><span class="gate">RELEASE</span></td><td>none</td><td>notify_offchain_funds_sent</td><td>none</td><td>gate-policy-2</td><td>6</td><td>2026-12-14T11:19:02.333Z</td></tr>
+<tr><td><a href="/dashboard/gate/39">#39</a></td><td>1d257405-afcf-4900-9835-4f5ee9e680aa</td><td><span class="gate">RELEASE</span></td><td>none</td><td>notify_offchain_funds_sent</td><td>none</td><td>gate-policy-2</td><td>6</td><td>2026-12-14T11:19:02.320Z</td></tr>
+<tr><td><a href="/dashboard/gate/38">#38</a></td><td>6b6ca261-ddad-46d4-92c1-a8c0ab7ddca6</td><td><span class="gate">RELEASE</span></td><td>none</td><td>notify_offchain_funds_sent</td><td>platform HTTP 503</td><td>gate-policy-2</td><td>8</td><td>2026-12-14T11:19:02.309Z</td></tr>
+<tr><td><a href="/dashboard/gate/37">#37</a></td><td>1d257405-afcf-4900-9835-4f5ee9e680aa</td><td><span class="gate">HOLD</span></td><td>LEDGER_UNCONFIRMED</td><td>none</td><td>none</td><td>gate-policy-2</td><td>7</td><td>2026-12-14T11:19:02.299Z</td></tr>
+<tr><td><a href="/dashboard/gate/36">#36</a></td><td>7708607b-b130-4795-b099-85fe33af2746</td><td><span class="gate">HOLD</span></td><td>PROVIDER_UNAVAILABLE</td><td>none</td><td>none</td><td>gate-policy-2</td><td>7</td><td>2026-12-14T11:19:02.288Z</td></tr>
+<tr><td><a href="/dashboard/gate/35">#35</a></td><td>2eb327f1-f348-4d78-885f-b262367f9d91</td><td><span class="gate">HOLD</span></td><td>KYB_UNAVAILABLE</td><td>none</td><td>none</td><td>gate-policy-2</td><td>13</td><td>2026-12-14T11:19:02.272Z</td></tr>
+<tr><td><a href="/dashboard/gate/34">#34</a></td><td>a29d16e9-5ad6-4205-99fe-925b3fba0acb</td><td><span class="gate">RELEASE</span></td><td>none</td><td>notify_customer_info_updated, notify_offchain_funds_sent</td><td>none</td><td>gate-policy-2</td><td>7</td><td>2026-12-14T11:19:01.908Z</td></tr>
+<tr><td><a href="/dashboard/gate/33">#33</a></td><td>a29d16e9-5ad6-4205-99fe-925b3fba0acb</td><td><span class="gate">HOLD</span></td><td>KYB_NEEDS_INFO</td><td>none</td><td>none</td><td>gate-policy-2</td><td>7</td><td>2026-12-14T11:19:01.562Z</td></tr>
+<tr><td><a href="/dashboard/gate/32">#32</a></td><td>a29d16e9-5ad6-4205-99fe-925b3fba0acb</td><td><span class="gate">HOLD</span></td><td>KYB_NEEDS_INFO</td><td>notify_customer_info_updated</td><td>none</td><td>gate-policy-2</td><td>8</td><td>2026-12-14T11:19:01.552Z</td></tr>
+<tr><td><a href="/dashboard/gate/31">#31</a></td><td>a348ab9a-e2e2-40b7-81b5-e29da4203aa8</td><td><span class="gate">REJECT</span></td><td>KYB_REJECTED, SANCTIONS_POSSIBLE_MATCH</td><td>notify_transaction_error</td><td>none</td><td>gate-policy-2</td><td>10</td><td>2026-12-14T11:19:01.538Z</td></tr>
+<tr><td><a href="/dashboard/gate/30">#30</a></td><td>a348ab9a-e2e2-40b7-81b5-e29da4203aa8</td><td><span class="gate">REVIEW</span></td><td>KYB_REVIEW, SANCTIONS_POSSIBLE_MATCH</td><td>none</td><td>none</td><td>gate-policy-2</td><td>10</td><td>2026-12-14T11:19:01.524Z</td></tr>
+<tr><td><a href="/dashboard/gate/29">#29</a></td><td>e7f86cb6-f5f2-40f8-92c6-4acf9daf789c</td><td><span class="gate">RELEASE</span></td><td>none</td><td>notify_offchain_funds_sent</td><td>none</td><td>gate-policy-2</td><td>17</td><td>2026-12-14T11:19:01.496Z</td></tr>
+</tbody></table></section>
+</main>
+</body>
+</html>

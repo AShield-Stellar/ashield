@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Payout decision 30 — AShield</title><style>body{font:16px/1.5 system-ui,sans-serif;margin:0 auto;max-width:72rem;padding:1rem;color:#111;background:#fff}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#ff0;padding:.5rem}
+table{border-collapse:collapse;width:100%;margin:.5rem 0 1.5rem}caption{text-align:left;font-weight:600;padding:.25rem 0}
+th,td{border:1px solid #888;padding:.25rem .5rem;text-align:left;vertical-align:top}th{background:#eee}
+pre{background:#f4f4f4;border:1px solid #888;padding:1rem;overflow:auto;white-space:pre-wrap}
+a{color:#0645ad}a:focus{outline:3px solid #000}[role=alert]{border:3px solid #000;padding:.5rem 1rem}
+.gate{font-weight:700}</style></head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><p><a href="/dashboard">AShield decisions</a> · tenant demo-anchor</p></header>
+<main id="main">
+<h1>Payout decision 30</h1>
+<table><caption>Decision</caption><tbody>
+<tr><th scope="row">Gate</th><td><span class="gate">REVIEW</span></td></tr>
+<tr><th scope="row">Reason codes</th><td>KYB_REVIEW, SANCTIONS_POSSIBLE_MATCH</td></tr>
+<tr><th scope="row">Transaction</th><td>a348ab9a-e2e2-40b7-81b5-e29da4203aa8</td></tr>
+<tr><th scope="row">Platform calls</th><td>none</td></tr>
+<tr><th scope="row">Call error</th><td>none</td></tr>
+<tr><th scope="row">Policy</th><td>gate-policy-2</td></tr>
+<tr><th scope="row">Latency (ms)</th><td>10</td></tr>
+<tr><th scope="row">Decided</th><td>2026-12-14T11:19:01.524Z</td></tr>
+</tbody></table><h2>Audit snapshot</h2>
+<pre>{
+  &quot;kyb&quot;: [
+    {
+      &quot;role&quot;: &quot;receiver&quot;,
+      &quot;standing&quot;: &quot;APPROVED&quot;,
+      &quot;customerId&quot;: &quot;269ab4ec-f96b-4cb3-be31-b57ce50b7cb4&quot;,
+      &quot;decisionId&quot;: 13
+    },
+    {
+      &quot;role&quot;: &quot;sender&quot;,
+      &quot;standing&quot;: &quot;REVIEW&quot;,
+      &quot;customerId&quot;: &quot;d635243b-b7aa-4e9d-b19f-4b52e7293a28&quot;,
+      &quot;decisionId&quot;: 15
+    }
+  ],
+  &quot;names&quot;: {
+    &quot;status&quot;: &quot;POSSIBLE_MATCH&quot;,
+    &quot;matches&quot;: [
+      {
+        &quot;uid&quot;: 173,
+        &quot;kind&quot;: &quot;primary&quot;,
+        &quot;rule&quot;: &quot;exact&quot;,
+        &quot;sdnName&quot;: &quot;ANGLO-CARIBBEAN CO., LTD.&quot;,
+        &quot;programs&quot;: [
+          &quot;CUBA&quot;
+        ],
+        &quot;screenedName&quot;: &quot;ANGLO-CARIBBEAN CO., LTD.&quot;
+      }
+    ],
+    &quot;screened&quot;: [
+      &quot;Global Legal Entity Identifier Foundation&quot;,
+      &quot;ANGLO-CARIBBEAN CO., LTD.&quot;
+    ],
+    &quot;checkedAt&quot;: &quot;2026-12-14T06:35:37.428Z&quot;,
+    &quot;listVersion&quot;: &quot;2026-12-10:741826d2ddc3ec60&quot;,
+    &quot;unscreenable&quot;: []
+  },
+  &quot;ledger&quot;: {
+    &quot;error&quot;: null,
+    &quot;status&quot;: &quot;CONFIRMED&quot;,
+    &quot;expected&quot;: {
+      &quot;to&quot;: &quot;GDRECEIVINGANCHORAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&quot;,
+      &quot;asset&quot;: &quot;USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5&quot;,
+      &quot;amount&quot;: &quot;1000000000&quot;
+    },
+    &quot;received&quot;: &quot;1000000000&quot;,
+    &quot;transfers&quot;: 1
+  },
+  &quot;policy&quot;: {
+    &quot;now&quot;: &quot;2026-12-14T11:19:01.525Z&quot;,
+    &quot;version&quot;: &quot;gate-policy-2&quot;,
+    &quot;maxListAgeHours&quot;: 24
+  },
+  &quot;outcome&quot;: {
+    &quot;gate&quot;: &quot;REVIEW&quot;,
+    &quot;reasons&quot;: [
+      &quot;KYB_REVIEW&quot;,
+      &quot;SANCTIONS_POSSIBLE_MATCH&quot;
+    ]
+  },
+  &quot;addresses&quot;: {
+    &quot;status&quot;: &quot;CLEAR&quot;,
+    &quot;screened&quot;: [
+      &quot;GCSENDERANCHORAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&quot;
+    ],
+    &quot;analytics&quot;: null,
+    &quot;sdnMatches&quot;: []
+  },
+  &quot;transaction&quot;: {
+    &quot;id&quot;: &quot;a348ab9a-e2e2-40b7-81b5-e29da4203aa8&quot;,
+    &quot;status&quot;: &quot;pending_receiver&quot;,
+    &quot;amountIn&quot;: {
+      &quot;asset&quot;: &quot;stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5&quot;,
+      &quot;amount&quot;: &quot;100&quot;
+    },
+    &quot;amountOut&quot;: {
+      &quot;asset&quot;: &quot;iso4217:EUR&quot;,
+      &quot;amount&quot;: &quot;98&quot;
+    },
+    &quot;stellarTransactions&quot;: [
+      &quot;3a2f3a62692e53157be7306d3fe4505a10be6c6a539f77530bae9b738a13343a&quot;
+    ]
+  }
+}</pre>
+</main>
+</body>
+</html>
