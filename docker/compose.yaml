@@ -1,0 +1,105 @@
+# Reference Anchor Platform 5.0.1 on localhost against Stellar TESTNET, with AShield on the host as its callback server.
+# Started by scripts/sep31-testnet.ts, which passes the AP_* values in the environment. Secrets live in .env.local, never here.
+# Image tags for Postgres and Kafka are the ones pinned by quick-run/docker-compose.yaml in stellar/anchor-platform 5.0.1.
+name: ashield-ap501
+
+services:
+  platform:
+    image: stellar/anchor-platform:5.0.1
+    command: --sep-server --platform-server --event-processor --stellar-observer
+    depends_on: [db, kafka]
+    ports:
+      - "127.0.0.1:8080:8080" # SEP server: SEP-1, SEP-10, SEP-12, SEP-31
+      - "127.0.0.1:8085:8085" # Platform API (JSON-RPC)
+    environment:
+      STELLAR_NETWORK_NETWORK: TESTNET
+      STELLAR_NETWORK_TYPE: rpc
+      STELLAR_NETWORK_RPC_URL: https://soroban-testnet.stellar.org
+      STELLAR_NETWORK_HORIZON_URL: https://horizon-testnet.stellar.org
+      APP_LOGGING_STELLAR_LEVEL: INFO
+
+      SECRET_DATA_USERNAME: postgres
+      SECRET_DATA_PASSWORD: ${AP_DB_PASSWORD}
+      SECRET_SEP10_SIGNING_SEED: ${AP_SEP10_SIGNING_SEED}
+      SECRET_SEP10_JWT_SECRET: ${AP_SEP10_JWT_SECRET}
+      SECRET_CALLBACK_API_AUTH_SECRET: ${AP_CALLBACK_API_KEY}
+      SECRET_PLATFORM_API_AUTH_SECRET: ${AP_PLATFORM_API_KEY}
+
+      DATA_TYPE: postgres
+      DATA_SERVER: db:5432
+      DATA_DATABASE: postgres
+      DATA_SCHEMA: anchor-platform
+      DATA_FLYWAY_ENABLED: "true"
+
+      CALLBACK_API_BASE_URL: http://host.docker.internal:8081
+      CALLBACK_API_AUTH_TYPE: api_key
+      PLATFORM_API_BASE_URL: http://platform:8085
+      PLATFORM_API_AUTH_TYPE: api_key
+
+      EVENTS_ENABLED: "true"
+      EVENTS_QUEUE_TYPE: kafka
+      EVENTS_QUEUE_KAFKA_BOOTSTRAP_SERVER: kafka:29092
+      EVENT_PROCESSOR_CALLBACK_API_REQUEST_ENABLED: "true"
+      EVENT_PROCESSOR_CLIENT_STATUS_CALLBACK_ENABLED: "false"
+
+      SEP1_ENABLED: "true"
+      SEP1_TOML_TYPE: string
+      SEP1_TOML_VALUE: |
+        ACCOUNTS = ["${AP_DISTRIBUTION_ACCOUNT}"]
+        VERSION = "0.1.0"
+        SIGNING_KEY = "${AP_SEP10_SIGNING_KEY}"
+        NETWORK_PASSPHRASE = "Test SDF Network ; September 2015"
+        WEB_AUTH_ENDPOINT = "http://localhost:8080/auth"
+        KYC_SERVER = "http://localhost:8080/sep12"
+        DIRECT_PAYMENT_SERVER = "http://localhost:8080/sep31"
+      SEP10_ENABLED: "true"
+      SEP10_HOME_DOMAINS: localhost:8080
+      SEP10_WEB_AUTH_DOMAIN: localhost:8080
+      SEP12_ENABLED: "true"
+      SEP31_ENABLED: "true"
+
+      ASSETS_TYPE: yaml
+      ASSETS_VALUE: |
+        items:
+          - id: stellar:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5
+            distribution_account: ${AP_DISTRIBUTION_ACCOUNT}
+            significant_decimals: 7
+            sep31:
+              enabled: true
+              receive:
+                min_amount: 0
+                max_amount: 10
+                methods:
+                  - SEPA
+              quotes_supported: false
+              quotes_required: false
+              sep12:
+                sender:
+                  description: The business that sends the payment
+                receiver:
+                  description: The business that receives the payout
+
+  kafka:
+    image: confluentinc/cp-kafka:7.4.3
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_BROKER_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:29096
+      KAFKA_LISTENERS: PLAINTEXT://kafka:29092,CONTROLLER://kafka:29096
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+      CLUSTER_ID: ciWo7IWazngRchmPES6q5A==
+
+  db:
+    image: postgres:15.2-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${AP_DB_PASSWORD}
