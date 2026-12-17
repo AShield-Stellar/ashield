@@ -1,0 +1,10 @@
+node_modules
+.env.local
+.pgdata
+.superpowers
+
+TASKS.md
+docs/*.docx
+docs/superpowers/
+docs/*_Approach.md
+docs/*_Research.md

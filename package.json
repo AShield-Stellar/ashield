@@ -1,0 +1,30 @@
+{
+  "name": "ashield",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.13"
+  },
+  "scripts": {
+    "test": "node --env-file-if-exists=.env.local --test 'test/**/*.test.ts'",
+    "typecheck": "tsc -p .",
+    "lint": "tsc -p . --noUnusedLocals --noUnusedParameters",
+    "day1": "node scripts/day1-checks.mjs",
+    "serve": "node --env-file-if-exists=.env.local scripts/serve.ts",
+    "demo": "node --env-file-if-exists=.env.local scripts/demo.ts",
+    "testnet:ledger": "node --env-file-if-exists=.env.local scripts/ledger-check-testnet.ts",
+    "testnet:sep31": "node --env-file-if-exists=.env.local scripts/sep31-testnet.ts"
+  },
+  "dependencies": {
+    "@revrecon/evidence-core": "file:vendor/revrecon-evidence-core-0.1.0.tgz",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@stellar/stellar-sdk": "17.5.0",
+    "@types/node": "^24",
+    "@types/pg": "^8",
+    "typescript": "^7.0.2"
+  }
+}
